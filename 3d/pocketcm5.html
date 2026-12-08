@@ -65,8 +65,9 @@ html, body {
   </div>
   <div class="control-row">
     <button class="percentButton" id="materialToggle" type="button" style="flex:1">Black Case</button>
-    <button id="home" title="Reset View" style="flex:1">♻️ Reset</button>
+    <button id="home" title="Reset View">♻️</button>
     <button id="captureButton" title="Save as PNG">💾</button>
+    <button id="hdrToggle" title="Toggle HDR lighting, PBR materials and ambient occlusion" aria-pressed="false">💎</button>
     <button title="Toggle Shadows" id="shadowToggle" type="button">🔦</button>
     <button id="fullscreenButton" title="Toggle Fullscreen">⛶</button>
   </div>
@@ -84,6 +85,11 @@ html, body {
 import * as THREE from 'three';
 import { ColladaLoader } from 'three/addons/loaders/ColladaLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const MODEL_URL='./pocketcm5-explode.dae';
 const PARTS=[
@@ -153,6 +159,248 @@ scene.add(fill);
 const rim=new THREE.DirectionalLight(0xffffff,2.0);
 rim.position.set(2,4,-6);
 scene.add(rim);
+
+// HDR / Realistic mode. This remains a live viewport effect; it does not
+// create a second renderer or export an image.
+const hdrToggle = document.querySelector('#hdrToggle');
+const HDR_URL = 'https://threejs.org/examples/textures/equirectangular/royal_esplanade_1k.hdr';
+
+let hdrEnabled = false;
+let hdrEnvironment = null;
+let hdrComposer = null;
+let hdrGTAO = null;
+let hdrMaterials = [];
+let hdrMaterialsConverted = false;
+
+const baseLighting = {
+  key: key.intensity,
+  fill: fill.intensity,
+  rim: rim.intensity,
+  hemisphere: scene.children.find(o => o.isHemisphereLight)?.intensity ?? 0.75,
+  ambient: scene.children.find(o => o.isAmbientLight)?.intensity ?? 0.25,
+  exposure: renderer.toneMappingExposure,
+  environment: scene.environment,
+  environmentIntensity: scene.environmentIntensity
+};
+
+function convertMaterialsForHDR() {
+  if (!modelRoot || hdrMaterialsConverted) return;
+
+  hdrMaterials = [];
+
+  modelRoot.traverse(obj => {
+    if (!obj.isMesh) return;
+
+    const original = obj.material;
+    // Keyboard keycaps and housing should read as textured/matte plastic,
+    // not glossy coated surfaces. Detect meshes anywhere inside the group.
+    let isKeyboardPart = false;
+    let isCasePart = false;
+    const matteCaseGroups = new Set([
+      'Front-Case',
+      'Back-Case',
+      'Fan-Enclosure'
+    ]);
+
+    for (let parent = obj; parent; parent = parent.parent) {
+      if (parent.name === 'Keyboard') isKeyboardPart = true;
+      if (matteCaseGroups.has(parent.name)) isCasePart = true;
+    }
+
+    const convert = source => {
+      if (!source) return source;
+
+      const shininess = Number.isFinite(source.shininess) ? source.shininess : 30;
+      const derivedRoughness = THREE.MathUtils.clamp(
+        Math.sqrt(2 / (shininess + 2)), 0.16, 0.96
+      );
+      const isMattePlastic = isKeyboardPart || isCasePart;
+      const roughness = isMattePlastic ? (isKeyboardPart ? 0.82 : 0.50) : derivedRoughness;
+
+      // Give the keyboard and enclosure a restrained, non-glossy plastic finish.
+      // Case clear-mode remains controlled by the separate transparent-material toggle.
+      if (source.isMeshStandardMaterial || source.isMeshPhysicalMaterial) {
+        if (isMattePlastic) {
+          const matte = source.clone();
+          matte.roughness = roughness;
+          matte.metalness = 0;
+          if ('clearcoat' in matte) matte.clearcoat = 0;
+          return matte;
+        }
+        return source;
+      }
+
+      return new THREE.MeshStandardMaterial({
+        name: (source.name || 'COLLADA material') + '_PBR',
+        color: source.color ? source.color.clone() : new THREE.Color(0xffffff),
+        map: source.map || null,
+        alphaMap: source.alphaMap || null,
+        aoMap: source.aoMap || null,
+        aoMapIntensity: source.aoMapIntensity ?? 1,
+        lightMap: source.lightMap || null,
+        lightMapIntensity: source.lightMapIntensity ?? 1,
+        emissive: source.emissive ? source.emissive.clone() : new THREE.Color(0x000000),
+        emissiveMap: source.emissiveMap || null,
+        emissiveIntensity: source.emissiveIntensity ?? 1,
+        normalMap: source.normalMap || null,
+        normalScale: source.normalScale ? source.normalScale.clone() : new THREE.Vector2(1, 1),
+        bumpMap: source.bumpMap || null,
+        bumpScale: source.bumpScale ?? 1,
+        displacementMap: source.displacementMap || null,
+        displacementScale: source.displacementScale ?? 1,
+        roughnessMap: source.roughnessMap || null,
+        metalnessMap: source.metalnessMap || null,
+        vertexColors: source.vertexColors || false,
+        transparent: source.transparent || false,
+        opacity: source.opacity ?? 1,
+        alphaTest: source.alphaTest ?? 0,
+        side: source.side ?? THREE.FrontSide,
+        depthWrite: source.depthWrite,
+        roughness,
+        // Matte enclosure plastics should not receive a clear-coated highlight.
+        clearcoat: isMattePlastic ? 0 : undefined,
+        // Most piBrick enclosure/electronics surfaces are plastics or PCB;
+        // leave metalness map-driven instead of making all surfaces metallic.
+        metalness: 0
+      });
+    };
+
+    const converted = Array.isArray(original)
+      ? original.map(convert)
+      : convert(original);
+
+    hdrMaterials.push({ mesh: obj, original, converted });
+    obj.material = converted;
+  });
+
+  hdrMaterialsConverted = true;
+}
+
+function restoreHDRMaterials() {
+  for (const entry of hdrMaterials) {
+    entry.mesh.material = entry.original;
+
+    const disposeConverted = material => {
+      if (material && material !== entry.original) material.dispose();
+    };
+
+    if (Array.isArray(entry.converted)) {
+      entry.converted.forEach((material, i) => {
+        if (!Array.isArray(entry.original) || material !== entry.original[i]) {
+          disposeConverted(material);
+        }
+      });
+    } else {
+      disposeConverted(entry.converted);
+    }
+  }
+
+  hdrMaterials = [];
+  hdrMaterialsConverted = false;
+}
+
+function createHDRComposer() {
+  if (hdrComposer) return;
+
+  hdrComposer = new EffectComposer(renderer);
+  hdrComposer.addPass(new RenderPass(scene, camera));
+
+  hdrGTAO = new GTAOPass(scene, camera, innerWidth, innerHeight);
+  hdrGTAO.output = GTAOPass.OUTPUT.Default;
+  hdrGTAO.params.radius = 0.14;
+  hdrGTAO.params.distanceExponent = 2;
+  hdrGTAO.params.thickness = 0.8;
+  hdrGTAO.params.distanceFalloff = 1;
+  hdrGTAO.params.scale = 1;
+  hdrGTAO.params.samples = 20;
+  hdrGTAO.params.denoiseSamples = 10;
+  hdrComposer.addPass(hdrGTAO);
+
+  hdrComposer.addPass(new OutputPass());
+  hdrComposer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  hdrComposer.setSize(innerWidth, innerHeight);
+}
+
+// Load the HDR once and reuse its PMREM-filtered environment texture.
+const hdrPMREM = new THREE.PMREMGenerator(renderer);
+hdrPMREM.compileEquirectangularShader();
+
+new RGBELoader()
+  .setDataType(THREE.HalfFloatType)
+  .load(
+    HDR_URL,
+    texture => {
+      texture.mapping = THREE.EquirectangularReflectionMapping;
+      hdrEnvironment = hdrPMREM.fromEquirectangular(texture).texture;
+      texture.dispose();
+      hdrPMREM.dispose();
+      hdrToggle.disabled = false;
+      hdrToggle.title = 'Toggle HDR lighting, PBR materials and ambient occlusion';
+    },
+    undefined,
+    error => {
+      console.warn('HDR environment failed to load; HDR mode will use studio lighting only.', error);
+      hdrToggle.disabled = false;
+      hdrToggle.title = 'HDR image unavailable; PBR and ambient occlusion will still work';
+    }
+  );
+
+hdrToggle.disabled = true;
+hdrToggle.title = 'Loading HDR environment…';
+
+function setHDRMode(enabled) {
+  if (enabled && !modelRoot) {
+    alert('Wait until the 3D model has finished loading.');
+    return;
+  }
+
+  hdrEnabled = enabled;
+
+  if (enabled) {
+    convertMaterialsForHDR();
+
+    if (hdrEnvironment) {
+      scene.environment = hdrEnvironment;
+      scene.environmentIntensity = 1.3;
+    }
+
+    // Brighter studio fill balances the HDR reflections and keeps dark
+    // enclosures, keyboards and PCB details readable.
+    key.intensity = 3.2;
+    fill.intensity = 1.35;
+    rim.intensity = 2.0;
+
+    const hemisphere = scene.children.find(o => o.isHemisphereLight);
+    const ambient = scene.children.find(o => o.isAmbientLight);
+    if (hemisphere) hemisphere.intensity = 0.48;
+    if (ambient) ambient.intensity = 0.16;
+
+    renderer.toneMappingExposure = 1.22;
+
+    createHDRComposer();
+    hdrComposer.setSize(innerWidth, innerHeight);
+  } else {
+    scene.environment = baseLighting.environment;
+    scene.environmentIntensity = baseLighting.environmentIntensity ?? 1;
+
+    key.intensity = baseLighting.key;
+    fill.intensity = baseLighting.fill;
+    rim.intensity = baseLighting.rim;
+
+    const hemisphere = scene.children.find(o => o.isHemisphereLight);
+    const ambient = scene.children.find(o => o.isAmbientLight);
+    if (hemisphere) hemisphere.intensity = baseLighting.hemisphere;
+    if (ambient) ambient.intensity = baseLighting.ambient;
+
+    renderer.toneMappingExposure = baseLighting.exposure;
+    restoreHDRMaterials();
+  }
+
+  hdrToggle.classList.toggle('primary', enabled);
+  hdrToggle.setAttribute('aria-pressed', String(enabled));
+}
+
+hdrToggle.addEventListener('click', () => setHDRMode(!hdrEnabled));
 
 let modelRoot, assembly, targets={}, basePositions={}, modelSize=1, fitScale=1, originalCenter=new THREE.Vector3();
 const loader=new ColladaLoader();
@@ -332,8 +580,17 @@ function fitCameraToAssembly(){
 }
 
 document.querySelector('#home').addEventListener('click',fitCameraToAssembly);
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
-renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+  if (hdrComposer) hdrComposer.setSize(innerWidth,innerHeight);
+});
+renderer.setAnimationLoop(()=>{
+  controls.update();
+  if (hdrEnabled && hdrComposer) hdrComposer.render();
+  else renderer.render(scene,camera);
+});
 
 
 const caseOriginalMaterials={};
@@ -415,7 +672,8 @@ materialToggle.addEventListener('click',toggleMaterial);
 
 /* NEW ADDS */
 function capturePNG() {
-    renderer.render(scene, camera);
+    if (hdrEnabled && hdrComposer) hdrComposer.render();
+    else renderer.render(scene, camera);
 
     const source = renderer.domElement;
 
