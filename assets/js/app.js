@@ -316,7 +316,7 @@ function renderHome(data) {
     <a class="resource" href="${link.url}" target="_blank" rel="noopener"><div class="icon">${icon(link.icon)}</div><h3>${esc(link.title)}</h3><p>${esc(link.description)}</p></a>`).join('');
   replaceBrandIcons();
 
-  document.getElementById('articlesGrid').innerHTML = data.articles.slice(0,3).map(articleCard).join('');
+  document.getElementById('articlesGrid').innerHTML = data.articles.slice(0,6).map(articleCard).join('');
   document.getElementById('buyGrid').innerHTML = buyCards(data.models[0].buy);
   
   const testimonials = [...data.testimonials]

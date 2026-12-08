@@ -1,5 +1,14 @@
 [
   {
+    "id": "pibrick-cm5-suspend-to-ram",
+    "title": "Suspend-to-RAM Comes to piBrick — Your Handheld Can Finally Sleep",
+    "date": "2026-12-08",
+    "category": "Updates",
+    "excerpt": "Suspend-to-RAM is now working on piBrick with the latest Raspberry Pi CM5 update. Learn what's new, update your piBrick drivers, and follow the steps to enable sleep and quick resume.",
+    "cover": "pibrick-suspend-to-ram.png",
+    "file": "pibrick-cm5-suspend-to-ram"
+  },
+  {
     "id": "introducing-pibrick-slide-early-access",
     "title": "Introducing piBrick Slide — Early Access for Makers and Early Adopters",
     "date": "2026-11-26",
