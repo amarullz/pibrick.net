@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "pibrick-keyboard-firmware-v1-1-0",
+    "title": "piBrick Keyboard Firmware v1.1.0",
+    "description": "Firmware for piBrick Keyboard",
+    "category": "firmware",
+    "models": [
+      "pocketcm5",
+      "slide"
+    ],
+    "sourceType": "url",
+    "filePath": "",
+    "filename": "pibrick_pocketcm5_keyboard_default.uf2",
+    "size": 108000,
+    "url": "https://github.com/amarullz/pibrick_pocketcm5_keyboard/releases/download/1.1.0/pibrick_pocketcm5_keyboard_default.uf2",
+    "status": "published",
+    "modified": "2026-12-09",
+    "created": "2026-12-09"
+  },
+  {
+    "slug": "pibrick-mainboard-schematic-rev-6",
+    "title": "piBrick Mainboard Schematic REV-6",
+    "description": "Schematic",
+    "category": "source-code",
+    "models": [
+      "pocketcm5",
+      "slide"
+    ],
+    "sourceType": "url",
+    "filePath": "",
+    "filename": "piBrick-Mainboard-1.1-REV6.pdf",
+    "size": 1345000,
+    "url": "https://github.com/user-attachments/files/35551349/piBrick-Mainboard-1.1-REV6.pdf",
+    "status": "published",
+    "modified": "2026-12-09",
+    "created": "2026-12-09"
+  }
+]

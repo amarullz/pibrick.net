@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head><base href="/">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080808" />
+    <title>Suspend-to-RAM Comes to piBrick — Your Handheld Can Finally Sleep — piBrick</title>
+    <meta name="description" content="Suspend-to-RAM is now working on piBrick with the latest Raspberry Pi CM5 update. Learn what&#39;s new, update your piBrick drivers, and follow the steps to enable sleep and quick resume.">
+    <link rel="canonical" href="https://pibrick.net/post/pibrick-cm5-suspend-to-ram.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="piBrick">
+    <meta property="og:title" content="Suspend-to-RAM Comes to piBrick — Your Handheld Can Finally Sleep — piBrick">
+    <meta property="og:description" content="Suspend-to-RAM is now working on piBrick with the latest Raspberry Pi CM5 update. Learn what&#39;s new, update your piBrick drivers, and follow the steps to enable sleep and quick resume.">
+    <meta property="og:url" content="https://pibrick.net/post/pibrick-cm5-suspend-to-ram.html">
+    <meta property="og:image" content="https://pibrick.net/assets/img/post/pibrick-cm5-suspend-to-ram.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Suspend-to-RAM Comes to piBrick — Your Handheld Can Finally Sleep">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Suspend-to-RAM Comes to piBrick — Your Handheld Can Finally Sleep — piBrick">
+    <meta name="twitter:description" content="Suspend-to-RAM is now working on piBrick with the latest Raspberry Pi CM5 update. Learn what&#39;s new, update your piBrick drivers, and follow the steps to enable sleep and quick resume.">
+    <meta name="twitter:image" content="https://pibrick.net/assets/img/post/pibrick-cm5-suspend-to-ram.jpg">
+    <link rel="alternate" type="application/rss+xml" title="piBrick Posts" href="/feed.xml">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Suspend-to-RAM Comes to piBrick — Your Handheld Can Finally Sleep","description":"Suspend-to-RAM is now working on piBrick with the latest Raspberry Pi CM5 update. Learn what's new, update your piBrick drivers, and follow the steps to enable sleep and quick resume.","datePublished":"2026-12-08","dateModified":"2026-12-10","mainEntityOfPage":"https://pibrick.net/post/pibrick-cm5-suspend-to-ram.html","url":"https://pibrick.net/post/pibrick-cm5-suspend-to-ram.html","image":"https://pibrick.net/assets/img/post/pibrick-cm5-suspend-to-ram.jpg","author":{"@type":"Person","name":"Ahmad Amarullah"},"publisher":{"@type":"Organization","name":"piBrick","url":"https://pibrick.net/"},"articleSection":"news","keywords":"cm5, power, feature, update"}</script>
+    <link rel="icon" href="/www/img/pibrick-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,500,0,0"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/www/web.css" />
+  </head>
+  <body data-page="article">
+    <header class="site-header" id="top"><div class="container nav-wrap"><a class="brand" href="/" aria-label="piBrick home"><img data-logo-dark="/www/img/pibrick-logo.svg" data-logo-light="/www/img/pibrick-logo-light.svg" src="/www/img/pibrick-logo.svg" alt="piBrick"></a><nav class="desktop-nav" id="primaryNav" aria-label="Main navigation"><div class="nav-dropdown"><button class="nav-drop-trigger" type="button" aria-expanded="false">Products <span class="material-symbols-rounded">expand_more</span></button><div class="nav-dropdown-menu"><a href="/model/pocketcm5/"><span class="material-symbols-rounded">devices</span><span><b>piBrick PocketCM5</b><small>A compact Raspberry Pi CM5 handheld with AMOLED display, physical QWERTY keyboard, NVMe storage and a maker-friendly expansion design.</small></span></a><a href="/model/slide/"><span class="material-symbols-rounded">devices</span><span><b>piBrick Slide</b><small>A sliding-form-factor piBrick handheld built around the PocketCM5 MainBoard, featuring a 5.48-inch AMOLED display. Currently in early access.</small></span></a><a href="/model/"><span class="material-symbols-rounded">view_module</span><span><b>All models</b><small>Explore the piBrick family</small></span></a></div></div><div class="nav-dropdown" data-explore-dropdown><button class="nav-drop-trigger" type="button" aria-expanded="false">Explore <span class="material-symbols-rounded">expand_more</span></button><div class="nav-dropdown-menu" id="exploreMenuItems"></div></div><div class="nav-dropdown"><button class="nav-drop-trigger" type="button" aria-expanded="false">Support <span class="material-symbols-rounded">expand_more</span></button><div class="nav-dropdown-menu"><a href="/download/"><span class="material-symbols-rounded">download</span><span><b>Downloads</b><small>Firmware, documentation and software</small></span></a><a href="https://wiki.pibrick.net" target="_blank" rel="noopener noreferrer"><span class="material-symbols-rounded">menu_book</span><span><b>Documentation &amp; Wiki</b><small>Guides, setup and troubleshooting</small></span></a><a href="https://serial.pibrick.net/" target="_blank" rel="noopener noreferrer"><span class="material-symbols-rounded">terminal</span><span><b>Serial Shell</b><small>Browser-based serial console</small></span></a><a href="https://github.com/amarullz/pibrick" target="_blank" rel="noopener noreferrer"><span class="material-symbols-rounded">code</span><span><b>Open-source project</b><small>Hardware and software repositories</small></span></a></div></div><a class="nav-link nav-buy" href="/#buy"><span class="material-symbols-rounded">shopping_bag</span> Buy</a></nav><div class="nav-actions"><a class="nav-icon nav-cta-wiki" href="https://wiki.pibrick.net" target="_blank" rel="noopener noreferrer" aria-label="piBrick Wiki"><span class="material-symbols-rounded">menu_book</span></a><a class="nav-icon nav-cta-discord" href="https://discord.gg/e9qUdJ4aVr" target="_blank" rel="noopener noreferrer" aria-label="Discord community"><span class="brand-svg-icon brand-svg-discord" aria-hidden="true"></span></a><button class="nav-icon theme-toggle" type="button" id="themeToggle" aria-label="Switch theme"><span class="material-symbols-rounded">light_mode</span></button><button class="nav-icon mobile-menu-toggle" type="button" id="mobileMenuToggle" aria-controls="primaryNav" aria-expanded="false" aria-label="Open navigation"><span class="material-symbols-rounded">menu</span></button></div></div></header>
+    <main>
+      <section class="article-wrap section-pad">
+        <div class="container narrow">
+          <a class="back-link" href="/post/"
+            ><span class="material-symbols-rounded">arrow_back</span> All
+            Posts</a
+          >
+          <div id="articleHeader"><div class="article-head"><div class="date">news · Dec 8, 2026</div><h1>Suspend-to-RAM Comes to piBrick — Your Handheld Can Finally Sleep</h1><p>Suspend-to-RAM is now working on piBrick with the latest Raspberry Pi CM5 update. Learn what&#39;s new, update your piBrick drivers, and follow the steps to enable sleep and quick resume.</p><img class="article-cover" src="/assets/img/post/pibrick-cm5-suspend-to-ram.jpg" alt="Suspend-to-RAM Comes to piBrick — Your Handheld Can Finally Sleep"></div></div>
+          <article id="articleContent" class="markdown"><h1>Suspend-to-RAM Comes to piBrick — Your Handheld Can Finally Sleep</h1>
+<p><strong>A major update for Raspberry Pi handhelds is here. And it works beautifully on piBrick!</strong></p>
+<p>One of the long-awaited features for Raspberry Pi handheld projects has finally arrived: <strong>Suspend-to-RAM support for Raspberry Pi 5 and Compute Module 5.</strong></p>
+<p>With this update, piBrick can behave more like a laptop. Instead of shutting down or remaining fully powered on, you can suspend the system, keep your applications and desktop state in memory, and quickly resume exactly where you left off.</p>
+<p>I&#39;ve tested this on piBrick, and it just works. Suspend, wake up, and continue using the device without going through a full boot process.</p>
+<h2>A Big Step Forward for Raspberry Pi Handhelds</h2>
+<p>Suspend-to-RAM introduces a proper sleep state. The system preserves its running state in RAM while the CPU and most peripherals are powered down. When you wake it up, Linux resumes from where it stopped. Your applications remain open, and you don&#39;t need to go through the boot process again.</p>
+<p>This is particularly important for handheld computers like piBrick. You can use your device, put it to sleep when you&#39;re done, and pick it up again whenever you need it.</p>
+<h2>See It in Action</h2>
+<p>Here&#39;s a quick demonstration of Suspend-to-RAM working on piBrick:</p>
+<div class="youtube-embed-wrap"><iframe class="youtube-embed" src="https://www.youtube-nocookie.com/embed/lp0DuLxF4Dk" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<h2>Update Your piBrick Drivers First</h2>
+<p>Before enabling Suspend-to-RAM, make sure you&#39;re running the <strong>latest piBrick drivers</strong>.</p>
+<p>The new suspend implementation requires drivers to properly handle power-state transitions. Devices and peripherals need to restore their configurations after the system wakes up.</p>
+<p>I&#39;ve tested the updated driver setup with Suspend-to-RAM on piBrick, and the result is working smoothly. If you&#39;re using an older piBrick driver release, update it before trying this feature. Follow the latest driver installation or update instructions from the piBrick project.</p>
+<h2>How to Enable Suspend-to-RAM</h2>
+<p>Raspberry Pi currently provides this feature as a preview, so you&#39;ll need to enable beta software and update your system.</p>
+<h3>Requirements</h3>
+<ul><li>Raspberry Pi Compute Module 5.</li><li>64-bit Raspberry Pi OS (Trixie).</li><li>Booting from SD card, eMMC, or NVMe.</li><li>Latest piBrick drivers.</li><li>Internet access and a spare SD card for bootloader recovery.</li></ul>
+<p>USB and network boot are not recommended for this preview.</p>
+<h3>Step 1 — Update the Bootloader</h3>
+<p>A normal bootloader update through the usual A/B update mechanism is not sufficient.</p>
+<ol><li>Open <strong>Raspberry Pi Imager</strong> on another computer.</li><li>Select the bootloader recovery image.</li><li>Write it to a spare SD card.</li><li>Insert the recovery SD card into your piBrick.</li><li>Power on the device and allow the recovery process to complete.</li></ol>
+<p>The recovery image fully rewrites the bootloader. The preview requires a bootloader dated <strong>2026-12-02 or newer</strong>.</p>
+<p>After recovery finishes, remove the recovery SD card and boot normally from your existing storage.</p>
+<h3>Step 2 — Enable Beta Software</h3>
+<p>Open a terminal on piBrick and run:</p>
+<pre><code class="language-bash">sudo raspi-config</code></pre>
+<p>Navigate to:</p>
+<p><strong>Advanced Options → Beta access → Enable beta software</strong></p>
+<p>Confirm the selection and exit <code>raspi-config</code>.</p>
+<h3>Step 3 — Update Raspberry Pi OS</h3>
+<p>Run:</p>
+<pre><code class="language-bash">sudo apt update
+sudo apt full-upgrade</code></pre>
+<p>When the update finishes, reboot:</p>
+<pre><code class="language-bash">sudo reboot</code></pre>
+<h3>Step 4 — Check the Kernel</h3>
+<p>The preview requires the Raspberry Pi 5/CM5 optimized kernel, <code>kernel_2712.img</code>, with kernel version <strong>6.18.66 or newer</strong>.</p>
+<p>Check the running kernel:</p>
+<pre><code class="language-bash">uname -r</code></pre>
+<p>Also make sure your boot configuration is not forcing the system to use <code>kernel8.img</code>. Suspend support is not enabled in that alternative kernel configuration.</p>
+<h3>Step 5 — Try Suspend-to-RAM</h3>
+<p>Once everything is updated, run:</p>
+<pre><code class="language-bash">systemctl suspend</code></pre>
+<p>Your piBrick should enter suspend mode. To wake it up, press the power button. The system should resume your previous session without a full reboot.</p>
+<p>You can also use the Suspend option from the desktop power menu when available.</p>
+<h2>What About Power Consumption?</h2>
+<p>Suspend-to-RAM is designed to consume significantly less power than leaving the system running.</p>
+<p>Raspberry Pi reports measurements of approximately <strong>230–370 mW</strong> in suspend on Raspberry Pi 5. Actual consumption varies by board and configuration. These are Raspberry Pi 5 measurements, not a guaranteed piBrick battery-consumption figure.</p>
+<p>For a battery-powered handheld, this makes it much more practical to put the device away without shutting down and then quickly continue later.</p>
+<h2>A Note About Preview Support</h2>
+<p>Although Suspend-to-RAM is already working well, Raspberry Pi currently labels it as a preview feature.</p>
+<p>The recommended configuration is 64-bit Raspberry Pi OS Trixie, booting from SD, eMMC, or NVMe. USB and network boot are not recommended yet.</p>
+<p>If you encounter issues, you can report them in the <a href="https://forums.raspberrypi.com/viewtopic.php?t=402132" target="_blank" rel="noopener noreferrer">Raspberry Pi beta testing forum</a>.</p>
+<h2>Further Reading &amp; References</h2>
+<ul><li><strong><a href="https://www.raspberrypi.com/news/suspend-to-ram-comes-to-raspberry-pi-5/" target="_blank" rel="noopener noreferrer">Raspberry Pi Official Announcement — Suspend to RAM comes to Raspberry Pi 5</a></strong> — The official announcement explaining the feature and preview.</li><li><strong><a href="https://forums.raspberrypi.com/viewtopic.php?t=402132" target="_blank" rel="noopener noreferrer">Raspberry Pi Forums — Pi 5: Suspend to RAM</a></strong> — Technical requirements, installation instructions, known limitations, and feedback.</li><li><strong><a href="https://www.youtube.com/watch?v=Aes0EE5R8S0" target="_blank" rel="noopener noreferrer">Jeff Geerling — You can FINALLY put your Raspberry Pi to sleep!</a></strong> — A video walkthrough demonstrating the feature, power consumption, and wake-up behavior.</li></ul>
+<h2>A New Chapter for piBrick</h2>
+<p>This is one of the most exciting software improvements for Raspberry Pi-based handheld computers.</p>
+<p>A handheld computer should be ready when you need it. Being able to suspend your piBrick, put it away, and quickly continue where you left off makes the experience much closer to using a conventional laptop.</p>
+<p>A big thank you to the Raspberry Pi team and everyone involved in making this possible.</p>
+<p><strong>Update your drivers, enable Suspend-to-RAM, and give your piBrick a proper sleep!</strong></p></article>
+          <div class="post-taxonomy"><a class="post-category-link" href="/post/category/news/">news</a><a class="post-taxonomy-link" href="/post/tag/cm5/">#cm5</a><a class="post-taxonomy-link" href="/post/tag/power/">#power</a><a class="post-taxonomy-link" href="/post/tag/feature/">#feature</a><a class="post-taxonomy-link" href="/post/tag/update/">#update</a></div><section class="related-posts section-pad"><div class="kicker">KEEP EXPLORING</div><h2>Related posts.</h2><div class="article-grid"><article class="article-card"><a href="/post/introducing-pibrick-slide-early-access.html"><img src="/assets/img/post/introducing-pibrick-slide-early-access.jpg" alt="Introducing piBrick Slide — Early Access for Makers and Early Adopters"></a><div class="article-card-body"><div class="date"><a href="/post/category/announcement/">announcement</a> · Nov 26, 2026</div><h3><a href="/post/introducing-pibrick-slide-early-access.html">Introducing piBrick Slide — Early Access for Makers and Early Adopters</a></h3><p>Meet piBrick Slide, a new sliding-form-factor handheld Linux computer built around the piBrick PocketCM5 MainBoard and featuring a 5.48-inch AMOLED display.</p><a class="card-link" href="/post/introducing-pibrick-slide-early-access.html">Read it <span class="material-symbols-rounded">arrow_forward</span></a></div><div class="article-card-tags"><a class="post-taxonomy-link" href="/post/tag/slide/">#slide</a></div></article><article class="article-card"><a href="/post/pibrick-serial-shell.html"><img src="/assets/img/post/pibrick-serial-shell.jpg" alt="piBrick Serial Shell"></a><div class="article-card-body"><div class="date"><a href="/post/category/article/">article</a> · Oct 29, 2026</div><h3><a href="/post/pibrick-serial-shell.html">piBrick Serial Shell</a></h3><p>A web-based serial console for accessing piBrick through its built-in USB serial path.</p><a class="card-link" href="/post/pibrick-serial-shell.html">Read it <span class="material-symbols-rounded">arrow_forward</span></a></div></article></div></section><div id="postComments"><section class="post-comments section-pad" aria-label="Post comments"><div class="container narrow"><div class="kicker">COMMUNITY DISCUSSION</div><h2>Comments.</h2><div id="disqus_thread"></div><noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript></div></section><script>/* Disqus Universal Embed Code — values are supplied by the CMS. */var disqus_config=function(){this.page.url="https://pibrick.net/post/pibrick-cm5-suspend-to-ram.html";this.page.identifier="pibrick-post-pibrick-cm5-suspend-to-ram";};(function(){var host=window.location.hostname;if(host==='localhost'||host==='127.0.0.1'||host==='::1'){window.disqus_developer=1;}var d=document,s=d.createElement('script');s.src='https://pibrick.disqus.com/embed.js';s.setAttribute('data-timestamp',+new Date());(d.head||d.body).appendChild(s);})();</script></div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div id="footerDataMount"></div></footer>
+    
+    <script src="/www/web.js" defer></script>
+  </body>
+</html>

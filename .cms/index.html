@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202832">
+  <meta name="description" content="piBrick Static-Dynamic Website CMS">
+  <meta name="robots" content="noindex, nofollow">
+  <title>piBrick CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,500,0,0" rel="stylesheet">
+  <link rel="stylesheet" href="assets/cms.css">
+  <script src="assets/cms.js" defer></script>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="piBrick CMS home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 7.5 16 2l10 5.5v17L16 30 6 24.5z"/><path d="M6 7.5 16 13l10-5.5M16 13v17M11 10.2v7.1l5 2.8 5-2.8v-7.1"/></svg></span>
+        <span><strong>piBrick</strong><small>CONTENT STUDIO</small></span>
+      </a>
+      <div class="workspace-switcher"><span class="workspace-dot"></span><span class="workspace-copy"><b id="workspace-name">No website connected</b><small id="workspace-path">Select a local project folder</small></span><span class="chevron">⌄</span></div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <p class="nav-label">WORKSPACE</p>
+        <a class="nav-item active" href="#dashboard" data-route="dashboard"><span class="nav-icon">▦</span>Dashboard</a>
+        <a class="nav-item" href="#posts" data-route="posts"><span class="nav-icon">▤</span>Posts <span class="nav-count" id="post-count">—</span></a>
+        <a class="nav-item" href="#models" data-route="models"><span class="nav-icon">▣</span>Models <span class="nav-count" id="model-count">—</span></a>
+        <a class="nav-item" href="#downloads" data-route="downloads"><span class="nav-icon">⇩</span>Downloads <span class="nav-count" id="download-count">—</span></a>
+        <a class="nav-item" href="#homepage" data-route="homepage"><span class="nav-icon">⌂</span>Homepage</a>
+        <a class="nav-item" href="#pages" data-route="pages"><span class="nav-icon">▧</span>Static pages <span class="nav-count" id="page-count">—</span></a>
+        <a class="nav-item" href="#media" data-route="media"><span class="nav-icon">▧</span>Media library</a>
+        <p class="nav-label nav-label-spaced">SYSTEM</p>
+        <a class="nav-item" href="#settings" data-route="settings"><span class="nav-icon">⚙</span>Settings</a>
+        <a class="nav-item" href="#generator" data-route="generator"><span class="nav-icon">⟳</span>Generator</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="sidebar-preview" id="preview-website" type="button"><span class="preview-icon">↗</span><span><b>Preview Website</b><small>Open the connected website</small></span><span class="external">↗</span></button>
+        <div class="sidebar-version"><span>piBrick CMS</span><span>v0.10.0 · Discovery & SEO</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-button mobile-menu" id="mobile-menu" aria-label="Toggle navigation">☰</button><span class="breadcrumb-muted">Workspace</span><span class="breadcrumb-sep">/</span><strong id="breadcrumb-current">Dashboard</strong></div>
+        <div class="topbar-right">
+          <div class="connection-pill" id="connection-pill"><span class="status-dot"></span><span id="connection-label">Not connected</span></div>
+          <button class="top-icon" id="reconnect-button" title="Connect or change website folder" aria-label="Connect website folder">⌁</button>
+          <div class="avatar">A</div>
+        </div>
+      </header>
+
+      <section class="page-content" id="page-content" aria-live="polite">
+        <div class="loading-state"><span class="spinner"></span><p>Checking website connection…</p></div>
+      </section>
+      <footer class="app-footer"><span>piBrick Static-Dynamic CMS</span><span>Browser-based · No backend required</span></footer>
+    </main>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <dialog class="modal" id="confirm-dialog"><form method="dialog"><div class="modal-icon" id="modal-icon">!</div><h2 id="modal-title">Confirm action</h2><p id="modal-message"></p><div class="modal-actions"><button class="button button-secondary" value="cancel">Cancel</button><button class="button button-primary" id="modal-confirm" value="confirm">Continue</button></div></form></dialog>
+</body>
+</html>

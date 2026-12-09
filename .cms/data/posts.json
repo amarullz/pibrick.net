@@ -1,0 +1,76 @@
+[
+  {
+    "slug": "pibrick-cm5-suspend-to-ram",
+    "title": "Suspend-to-RAM Comes to piBrick — Your Handheld Can Finally Sleep",
+    "date": "2026-12-08",
+    "category": "news",
+    "tags": [
+      "cm5",
+      "power",
+      "feature",
+      "update"
+    ],
+    "related": [
+      "introducing-pibrick-slide-early-access",
+      "pibrick-serial-shell"
+    ],
+    "excerpt": "Suspend-to-RAM is now working on piBrick with the latest Raspberry Pi CM5 update. Learn what's new, update your piBrick drivers, and follow the steps to enable sleep and quick resume.",
+    "seoTitle": "",
+    "seoDescription": "",
+    "socialImage": "",
+    "published": true,
+    "allowComments": true,
+    "modified": "2026-12-10"
+  },
+  {
+    "slug": "introducing-pibrick-slide-early-access",
+    "title": "Introducing piBrick Slide — Early Access for Makers and Early Adopters",
+    "date": "2026-11-26",
+    "category": "announcement",
+    "tags": [
+      "slide"
+    ],
+    "related": [
+      "pibrick-cm5-suspend-to-ram",
+      "why-pibrick-isnt-crowdfunding"
+    ],
+    "excerpt": "Meet piBrick Slide, a new sliding-form-factor handheld Linux computer built around the piBrick PocketCM5 MainBoard and featuring a 5.48-inch AMOLED display.",
+    "seoTitle": "",
+    "seoDescription": "",
+    "socialImage": "",
+    "published": true,
+    "allowComments": true,
+    "modified": "2026-12-10"
+  },
+  {
+    "slug": "why-pibrick-isnt-crowdfunding",
+    "title": "Why piBrick Isn't Crowdfunding",
+    "date": "2026-11-26",
+    "category": "article",
+    "excerpt": "From PocketCM5 to Slide, here's why piBrick is choosing smaller production batches, a DIY-first philosophy, and sustainable growth over crowdfunding.",
+    "published": true
+  },
+  {
+    "slug": "pibrick-serial-shell",
+    "title": "piBrick Serial Shell",
+    "date": "2026-10-29",
+    "category": "article",
+    "excerpt": "A web-based serial console for accessing piBrick through its built-in USB serial path.",
+    "published": true
+  },
+  {
+    "slug": "welcome-to-pibrick",
+    "title": "Welcome to piBrick",
+    "date": "2026-10-29",
+    "category": "announcement",
+    "tags": [],
+    "related": [],
+    "excerpt": "Why piBrick exists, what is open, and where to start.",
+    "seoTitle": "",
+    "seoDescription": "",
+    "socialImage": "",
+    "published": true,
+    "allowComments": true,
+    "modified": "2026-12-10"
+  }
+]

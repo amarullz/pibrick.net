@@ -1,0 +1,24 @@
+[
+  {
+    "slug": "privacy",
+    "title": "Privacy Policy",
+    "description": "How the piBrick website may handle information when you visit or contact the project.",
+    "seoTitle": "Privacy Policy — piBrick",
+    "seoDescription": "How information may be handled when you visit the piBrick website.",
+    "canonicalUrl": "",
+    "socialImage": "",
+    "lastUpdated": "2026-11-06",
+    "published": true
+  },
+  {
+    "slug": "terms",
+    "title": "Terms of Service",
+    "description": "Terms for using the piBrick website, products information, and linked services.",
+    "seoTitle": "Terms of Service — piBrick",
+    "seoDescription": "Terms governing use of the piBrick website and related information.",
+    "canonicalUrl": "",
+    "socialImage": "",
+    "lastUpdated": "2026-11-06",
+    "published": true
+  }
+]

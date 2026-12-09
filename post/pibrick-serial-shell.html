@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head><base href="/">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080808" />
+    <title>piBrick Serial Shell — piBrick</title>
+    <meta name="description" content="A web-based serial console for accessing piBrick through its built-in USB serial path.">
+    <link rel="canonical" href="https://pibrick.net/post/pibrick-serial-shell.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="piBrick">
+    <meta property="og:title" content="piBrick Serial Shell — piBrick">
+    <meta property="og:description" content="A web-based serial console for accessing piBrick through its built-in USB serial path.">
+    <meta property="og:url" content="https://pibrick.net/post/pibrick-serial-shell.html">
+    <meta property="og:image" content="https://pibrick.net/assets/img/post/pibrick-serial-shell.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="piBrick Serial Shell">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="piBrick Serial Shell — piBrick">
+    <meta name="twitter:description" content="A web-based serial console for accessing piBrick through its built-in USB serial path.">
+    <meta name="twitter:image" content="https://pibrick.net/assets/img/post/pibrick-serial-shell.jpg">
+    <link rel="alternate" type="application/rss+xml" title="piBrick Posts" href="/feed.xml">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"piBrick Serial Shell","description":"A web-based serial console for accessing piBrick through its built-in USB serial path.","datePublished":"2026-10-29","dateModified":"2026-10-29","mainEntityOfPage":"https://pibrick.net/post/pibrick-serial-shell.html","url":"https://pibrick.net/post/pibrick-serial-shell.html","image":"https://pibrick.net/assets/img/post/pibrick-serial-shell.jpg","author":{"@type":"Person","name":"Ahmad Amarullah"},"publisher":{"@type":"Organization","name":"piBrick","url":"https://pibrick.net/"},"articleSection":"article","keywords":""}</script>
+    <link rel="icon" href="/www/img/pibrick-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,500,0,0"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/www/web.css" />
+  </head>
+  <body data-page="article">
+    <header class="site-header" id="top"><div class="container nav-wrap"><a class="brand" href="/" aria-label="piBrick home"><img data-logo-dark="/www/img/pibrick-logo.svg" data-logo-light="/www/img/pibrick-logo-light.svg" src="/www/img/pibrick-logo.svg" alt="piBrick"></a><nav class="desktop-nav" id="primaryNav" aria-label="Main navigation"><div class="nav-dropdown"><button class="nav-drop-trigger" type="button" aria-expanded="false">Products <span class="material-symbols-rounded">expand_more</span></button><div class="nav-dropdown-menu"><a href="/model/pocketcm5/"><span class="material-symbols-rounded">devices</span><span><b>piBrick PocketCM5</b><small>A compact Raspberry Pi CM5 handheld with AMOLED display, physical QWERTY keyboard, NVMe storage and a maker-friendly expansion design.</small></span></a><a href="/model/slide/"><span class="material-symbols-rounded">devices</span><span><b>piBrick Slide</b><small>A sliding-form-factor piBrick handheld built around the PocketCM5 MainBoard, featuring a 5.48-inch AMOLED display. Currently in early access.</small></span></a><a href="/model/"><span class="material-symbols-rounded">view_module</span><span><b>All models</b><small>Explore the piBrick family</small></span></a></div></div><div class="nav-dropdown" data-explore-dropdown><button class="nav-drop-trigger" type="button" aria-expanded="false">Explore <span class="material-symbols-rounded">expand_more</span></button><div class="nav-dropdown-menu" id="exploreMenuItems"></div></div><div class="nav-dropdown"><button class="nav-drop-trigger" type="button" aria-expanded="false">Support <span class="material-symbols-rounded">expand_more</span></button><div class="nav-dropdown-menu"><a href="/download/"><span class="material-symbols-rounded">download</span><span><b>Downloads</b><small>Firmware, documentation and software</small></span></a><a href="https://wiki.pibrick.net" target="_blank" rel="noopener noreferrer"><span class="material-symbols-rounded">menu_book</span><span><b>Documentation &amp; Wiki</b><small>Guides, setup and troubleshooting</small></span></a><a href="https://serial.pibrick.net/" target="_blank" rel="noopener noreferrer"><span class="material-symbols-rounded">terminal</span><span><b>Serial Shell</b><small>Browser-based serial console</small></span></a><a href="https://github.com/amarullz/pibrick" target="_blank" rel="noopener noreferrer"><span class="material-symbols-rounded">code</span><span><b>Open-source project</b><small>Hardware and software repositories</small></span></a></div></div><a class="nav-link nav-buy" href="/#buy"><span class="material-symbols-rounded">shopping_bag</span> Buy</a></nav><div class="nav-actions"><a class="nav-icon nav-cta-wiki" href="https://wiki.pibrick.net" target="_blank" rel="noopener noreferrer" aria-label="piBrick Wiki"><span class="material-symbols-rounded">menu_book</span></a><a class="nav-icon nav-cta-discord" href="https://discord.gg/e9qUdJ4aVr" target="_blank" rel="noopener noreferrer" aria-label="Discord community"><span class="brand-svg-icon brand-svg-discord" aria-hidden="true"></span></a><button class="nav-icon theme-toggle" type="button" id="themeToggle" aria-label="Switch theme"><span class="material-symbols-rounded">light_mode</span></button><button class="nav-icon mobile-menu-toggle" type="button" id="mobileMenuToggle" aria-controls="primaryNav" aria-expanded="false" aria-label="Open navigation"><span class="material-symbols-rounded">menu</span></button></div></div></header>
+    <main>
+      <section class="article-wrap section-pad">
+        <div class="container narrow">
+          <a class="back-link" href="/post/"
+            ><span class="material-symbols-rounded">arrow_back</span> All
+            Posts</a
+          >
+          <div id="articleHeader"><div class="article-head"><div class="date">article · Oct 29, 2026</div><h1>piBrick Serial Shell</h1><p>A web-based serial console for accessing piBrick through its built-in USB serial path.</p><img class="article-cover" src="/assets/img/post/pibrick-serial-shell.jpg" alt="piBrick Serial Shell"></div></div>
+          <article id="articleContent" class="markdown"><h1>piBrick Serial Shell</h1>
+<p><strong>piBrick Serial Shell</strong> is a web-based serial console designed to make the built-in piBrick USB serial interface easy to access from a modern browser.</p>
+<p>It is useful when the display is unavailable, when debugging boot messages, or when working on low-level hardware and kernel changes.</p>
+<h2>Open the shell</h2>
+<p>Visit <a href="https://serial.pibrick.net/" target="_blank" rel="noopener noreferrer">serial.pibrick.net</a> and connect the piBrick serial interface from a compatible browser.</p>
+<p>The project source is available on <a href="https://github.com/amarullz/piBrick-Serial-Shell" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+<h2>Why a browser tool?</h2>
+<p>A static web tool keeps the workflow simple: no custom desktop application is required, and the same interface can be used from a development machine whenever browser serial support is available.</p></article>
+          <div class="post-taxonomy"><a class="post-category-link" href="/post/category/article/">article</a></div><div id="postComments"><section class="post-comments section-pad" aria-label="Post comments"><div class="container narrow"><div class="kicker">COMMUNITY DISCUSSION</div><h2>Comments.</h2><div id="disqus_thread"></div><noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript></div></section><script>/* Disqus Universal Embed Code — values are supplied by the CMS. */var disqus_config=function(){this.page.url="https://pibrick.net/post/pibrick-serial-shell.html";this.page.identifier="pibrick-post-pibrick-serial-shell";};(function(){var host=window.location.hostname;if(host==='localhost'||host==='127.0.0.1'||host==='::1'){window.disqus_developer=1;}var d=document,s=d.createElement('script');s.src='https://pibrick.disqus.com/embed.js';s.setAttribute('data-timestamp',+new Date());(d.head||d.body).appendChild(s);})();</script></div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div id="footerDataMount"></div></footer>
+    
+    <script src="/www/web.js" defer></script>
+  </body>
+</html>

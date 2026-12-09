@@ -1,15 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url>
-        <loc>https://pibrick.net/</loc>
-    </url>
-    <url>
-        <loc>https://pibrick.net/models.html</loc>
-    </url>
-    <url>
-        <loc>https://pibrick.net/articles.html</loc>
-    </url>
-    <url>
-        <loc>https://pibrick.net/article.html</loc>
-    </url>
+  <url><loc>https://pibrick.net/</loc></url>
+  <url><loc>https://pibrick.net/model/</loc></url>
+  <url><loc>https://pibrick.net/post/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pibrick.net/download/</loc></url>
+  <url><loc>https://pibrick.net/model/pocketcm5/</loc></url>
+  <url><loc>https://pibrick.net/model/slide/</loc></url>
+  <url><loc>https://pibrick.net/post/pibrick-cm5-suspend-to-ram.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pibrick.net/post/introducing-pibrick-slide-early-access.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pibrick.net/post/why-pibrick-isnt-crowdfunding.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://pibrick.net/post/pibrick-serial-shell.html</loc><lastmod>2026-10-29</lastmod></url>
+  <url><loc>https://pibrick.net/post/welcome-to-pibrick.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pibrick.net/post/category/announcement/</loc></url>
+  <url><loc>https://pibrick.net/post/category/article/</loc></url>
+  <url><loc>https://pibrick.net/post/category/news/</loc></url>
+  <url><loc>https://pibrick.net/post/tag/cm5/</loc></url>
+  <url><loc>https://pibrick.net/post/tag/feature/</loc></url>
+  <url><loc>https://pibrick.net/post/tag/power/</loc></url>
+  <url><loc>https://pibrick.net/post/tag/slide/</loc></url>
+  <url><loc>https://pibrick.net/post/tag/update/</loc></url>
+  <url><loc>https://pibrick.net/privacy.html</loc><lastmod>2026-11-06</lastmod></url>
+  <url><loc>https://pibrick.net/terms.html</loc><lastmod>2026-11-06</lastmod></url>
 </urlset>

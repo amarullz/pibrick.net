@@ -70,7 +70,7 @@ html, body {
     <button class="percentButton" id="explodeToggle" type="button">Explode</button>
   </div>
   <div class="control-row">
-    <button class="percentButton" id="materialToggle" type="button" style="flex:1">Black Case</button>
+    <button class="percentButton" id="materialToggle" type="button" style="flex:1">Black</button>
     <button id="home" title="Reset View">♻️</button>
     <button id="captureButton" title="Save as PNG">💾</button>
     <button id="hdrToggle" title="Toggle HDR lighting, PBR materials and ambient occlusion" aria-pressed="false">💎</button>
@@ -811,7 +811,7 @@ const materialToggle=document.querySelector('#materialToggle');
 var casingMaterial='Black';
 function toggleMaterial(){
   casingMaterial=casingMaterial==='Black'?'Clear':'Black';
-  materialToggle.textContent=`${casingMaterial} Case`;
+  materialToggle.textContent=`${casingMaterial}`;
   materialToggle.setAttribute('aria-pressed',String(casingMaterial==='Clear'));
   setCaseMaterial('Display-Cover',casingMaterial.toLowerCase());
   setCaseMaterial('Display-Backplate',casingMaterial.toLowerCase());

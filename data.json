@@ -1,0 +1,358 @@
+{
+  "gallery": [
+    {
+      "src": "assets/img/community/001.jpg",
+      "label": "Custom Case & Monitoring",
+      "description": "Casually watching all the wifis giving me a nice asmr display on my desk.",
+      "alt": "Custom Case & Monitoring"
+    },
+    {
+      "src": "assets/img/community/002.jpg",
+      "label": "Custom Case & Car Docking",
+      "description": "Magnet installed on the back of the piBrick PocketCM5, allowing it to be docked in a car.",
+      "alt": "Custom Case & Car Docking"
+    },
+    {
+      "src": "assets/img/community/003.jpg",
+      "label": "Kali Linux on piBrick",
+      "description": "Running Kali Linux on the piBrick PocketCM5.",
+      "alt": "Kali Linux on piBrick"
+    },
+    {
+      "src": "assets/img/community/004.jpg",
+      "label": "Clear Case",
+      "description": "Its alive!",
+      "alt": "Clear Case"
+    },
+    {
+      "src": "assets/img/community/005.jpg",
+      "label": "Plasma Mobile on piBrick",
+      "description": "Got plasma-mobile running on it with some tweaks and it's felling pretty nice.",
+      "alt": "Plasma Mobile on piBrick"
+    },
+    {
+      "src": "assets/img/community/006.jpg",
+      "label": "Unboxing with clear case",
+      "description": "Just arrived! Unboxing the piBrick PocketCM5 with clear case.",
+      "alt": "Unboxing with clear case"
+    },
+    {
+      "src": "assets/img/community/007.jpg",
+      "label": "Clear case just arrived",
+      "description": "Default raspberry os desktop on the piBrick PocketCM5 with clear case.",
+      "alt": "Clear case just arrived"
+    },
+    {
+      "src": "assets/img/community/008.jpg",
+      "label": "Custom Nylon Case",
+      "description": "A chic finish with nylon case.",
+      "alt": "Custom Nylon Case"
+    },
+    {
+      "src": "assets/img/community/009.jpg",
+      "label": "Boot message",
+      "description": "After a month waiting for battery, No 0055 is alive! Yeah!",
+      "alt": "Boot message"
+    },
+    {
+      "src": "assets/img/community/010.jpg",
+      "label": "Plasma Login screen",
+      "description": "After a month waiting for battery, No 0055 is alive! Yeah!",
+      "alt": "Plasma Login screen"
+    },
+    {
+      "src": "assets/img/community/011.jpg",
+      "label": "MoOde audio player!",
+      "description": "Awesome clear case shoot with MoOde audio player!",
+      "alt": "MoOde audio player!"
+    },
+    {
+      "src": "assets/img/community/012.jpg",
+      "label": "It's booting!",
+      "description": "It lives! Wooo!!",
+      "alt": "It's booting!"
+    },
+    {
+      "src": "assets/img/community/013.jpg",
+      "label": "Custom Tranflucent Case",
+      "description": "It's gorgeous! Custom translucent case with a nice finish.",
+      "alt": "Custom Tranflucent Case"
+    },
+    {
+      "src": "assets/img/community/014.jpg",
+      "label": "Beautiful Shoot",
+      "description": "Kali linux on black PocketCM5.",
+      "alt": "Beautiful Shoot"
+    },
+    {
+      "src": "assets/img/community/015.jpg",
+      "label": "My piBrick is alive!",
+      "description": "My piBrick is alive! Thanks @amarullz for all your hard work. The device looks amazing!",
+      "alt": "My piBrick is alive!"
+    },
+    {
+      "src": "assets/img/community/016.jpg",
+      "label": "up and running",
+      "description": "Managed to get everything together and working with no hardware experience 🔥",
+      "alt": "up and running"
+    },
+    {
+      "src": "assets/img/community/017.jpg",
+      "label": "Ubuntu",
+      "description": "is now alive",
+      "alt": "Ubuntu"
+    },
+    {
+      "src": "assets/img/community/018.jpg",
+      "label": "Slick",
+      "description": "",
+      "alt": "Slick"
+    }
+  ],
+  "site": {
+    "name": "piBrick",
+    "tagline": "Open hardware. Pocket-sized Linux.",
+    "description": "piBrick is an open-source handheld computer platform built around the Raspberry Pi Compute Module 5.",
+    "logo": "/www/img/pibrick-logo.svg",
+    "accent": "#ff6a00",
+    "githubPagesDomain": "pibrick.net",
+    "author": "Ahmad Amarullah",
+    "logoLight": "/www/img/pibrick-logo-light.svg",
+    "advanced": {
+      "googleAnalyticsId": "",
+      "plausibleDomain": "",
+      "timezone": "Asia/Jakarta",
+      "allowIndexing": true,
+      "disqusShortname": "pibrick"
+    },
+    "domain": "https://pibrick.net",
+    "language": "en",
+    "branding": {
+      "logo": "/www/img/pibrick-logo.svg",
+      "favicon": "",
+      "ogImage": ""
+    },
+    "seo": {
+      "title": "piBrick — Open hardware. Pocket-sized Linux.",
+      "description": "piBrick is an open-source handheld computer platform built around the Raspberry Pi Compute Module 5.",
+      "ogTitle": "piBrick — Open hardware. Pocket-sized Linux.",
+      "ogDescription": "piBrick is an open-source handheld computer platform built around the Raspberry Pi Compute Module 5.",
+      "twitterHandle": "",
+      "googleSiteVerification": ""
+    },
+    "navigation": [
+      {
+        "label": "News & Press",
+        "url": "/post/",
+        "description": "News, releases and project updates",
+        "icon": "article",
+        "external": false
+      }
+    ],
+    "footer": {
+      "copyright": "© 2026 piBrick",
+      "description": "Open hardware. Pocket-sized Linux.",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "url": "/privacy.html"
+        },
+        {
+          "label": "Terms of Service",
+          "url": "/terms.html"
+        },
+        {
+          "label": "piBrick Wiki",
+          "url": "https://wiki.pibrick.net"
+        },
+        {
+          "label": "Discord Community",
+          "url": "https://discord.gg/e9qUdJ4aVr"
+        },
+        {
+          "label": "GitHub Repository",
+          "url": "https://github.com/amarullz/pibrick"
+        },
+        {
+          "label": "piBrick Tindie Store",
+          "url": "https://www.tindie.com/stores/amarullz/"
+        },
+        {
+          "label": "Preorder piBrick Now!",
+          "url": "https://order.pibrick.net/"
+        }
+      ]
+    },
+    "contact": {
+      "email": "support@pibrick.net",
+      "discord": "https://discord.gg/e9qUdJ4aVr",
+      "github": "https://github.com/amarullz/pibrick",
+      "documentation": "https://wiki.pibrick.net",
+      "store": "https://www.tindie.com/stores/amarullz/",
+      "website": "https://pibrick.net",
+      "instagram": "@amarullz",
+      "youtube": "@amarullz"
+    }
+  },
+  "homeVideos": [
+    {
+      "title": "Clear Casing Demo",
+      "description": "A closer look at the piBrick PocketCM5 transparent casing.",
+      "url": "https://www.youtube.com/watch?v=TcVaFZuxn5k"
+    },
+    {
+      "title": "Live Assembly",
+      "description": "Watch the piBrick PocketCM5 assembly process.",
+      "url": "https://www.youtube.com/watch?v=-haFFYMq1-w"
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "The piBrick gets right what most pocket computers miss. It's upgradable, open by design, and repairable. It's one of the few handhelds meant to grow with you, not be tossed aside.",
+      "name": "Firebox530",
+      "meta": "Community feedback"
+    },
+    {
+      "quote": "Seller was really nice and awnsered all my questions about it ~ Packaging was good and everything functioned normally.",
+      "name": "Jonathan",
+      "meta": "Tindie Buyer"
+    },
+    {
+      "quote": "This is awesome--I've been scouring the internet for a CM5 carrier board that would do exactly this and had nearly resolved to designing my own when I found this project. It's amazing how close this project is to my concept drawings.",
+      "name": "thetgi2.0",
+      "meta": "OSHWLab Maker"
+    },
+    {
+      "quote": "Impressive project!😎",
+      "name": "Karla",
+      "meta": "EasyEDA Official"
+    }
+  ],
+  "exploreMenu": [
+    {
+      "label": "News & Press",
+      "description": "News, releases and project updates",
+      "url": "/post/",
+      "external": false,
+      "icon": "article"
+    }
+  ],
+  "footer": {
+    "description": "Open hardware. Pocket-sized Linux.",
+    "groups": [
+      {
+        "title": "Explore",
+        "links": [
+          {
+            "label": "Models",
+            "url": "./#models"
+          },
+          {
+            "label": "Articles",
+            "url": "./articles.html"
+          },
+          {
+            "label": "Buy / Build",
+            "url": "./#buy"
+          }
+        ]
+      },
+      {
+        "title": "Open source",
+        "links": [
+          {
+            "label": "GitHub",
+            "url": "https://github.com/amarullz/pibrick"
+          },
+          {
+            "label": "Wiki",
+            "url": "https://wiki.pibrick.net"
+          },
+          {
+            "label": "Discord",
+            "url": "https://discord.gg/e9qUdJ4aVr"
+          }
+        ]
+      },
+      {
+        "title": "Tools",
+        "links": [
+          {
+            "label": "Serial Shell",
+            "url": "https://serial.pibrick.net/"
+          },
+          {
+            "label": "Keyboard Layout",
+            "url": "https://vial.rocks/"
+          }
+        ]
+      },
+      {
+        "title": "More",
+        "links": [
+          {
+            "label": "piBrick Tindie Store",
+            "url": "https://www.tindie.com/stores/amarullz/"
+          },
+          {
+            "label": "Preorder piBrick Now!",
+            "url": "https://order.pibrick.net/"
+          }
+        ]
+      }
+    ],
+    "legal": [
+      {
+        "label": "Privacy Policy",
+        "url": "/privacy.html"
+      },
+      {
+        "label": "Terms of Service",
+        "url": "/terms.html"
+      }
+    ],
+    "credit": "Open hardware by",
+    "creditUrl": "https://amarullz.com",
+    "copyright": "© 2026 piBrick",
+    "links": [
+      {
+        "label": "Privacy Policy",
+        "url": "/privacy.html"
+      },
+      {
+        "label": "Terms of Service",
+        "url": "/terms.html"
+      },
+      {
+        "label": "piBrick Wiki",
+        "url": "https://wiki.pibrick.net"
+      },
+      {
+        "label": "Discord Community",
+        "url": "https://discord.gg/e9qUdJ4aVr"
+      },
+      {
+        "label": "GitHub Repository",
+        "url": "https://github.com/amarullz/pibrick"
+      },
+      {
+        "label": "piBrick Tindie Store",
+        "url": "https://www.tindie.com/stores/amarullz/"
+      },
+      {
+        "label": "Preorder piBrick Now!",
+        "url": "https://order.pibrick.net/"
+      }
+    ],
+    "contact": {
+      "email": "support@pibrick.net",
+      "discord": "https://discord.gg/e9qUdJ4aVr",
+      "github": "https://github.com/amarullz/pibrick",
+      "documentation": "https://wiki.pibrick.net",
+      "store": "https://www.tindie.com/stores/amarullz/",
+      "website": "https://pibrick.net",
+      "instagram": "@amarullz",
+      "youtube": "@amarullz"
+    }
+  }
+}
