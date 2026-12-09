@@ -1,7 +1,7 @@
 {
   "generatorVersion": "0.10.0",
-  "generatedAt": "2026-12-09T20:36:12.611Z",
-  "sourceHash": "7ef3f3f2",
+  "generatedAt": "2026-12-09T20:58:27.670Z",
+  "sourceHash": "5de9a494",
   "files": [
     "article.html",
     "articles.html",
@@ -33,7 +33,7 @@
     "terms.html"
   ],
   "hashes": {
-    "data.json": "ee83c970",
+    "data.json": "901509fe",
     "index.html": "0f78c8d4",
     "model/index.html": "70fef629",
     "model/pocketcm5/index.html": "1c17d83c",
@@ -60,6 +60,6 @@
     "model.html": "5397bb76",
     "sitemap.xml": "980e1472",
     "robots.txt": "d2d7e58a",
-    "feed.xml": "5be6b750"
+    "feed.xml": "95b33aa4"
   }
 }
