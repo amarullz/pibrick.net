@@ -271,10 +271,6 @@
         "title": "Tools",
         "links": [
           {
-            "label": "Serial Shell",
-            "url": "https://serial.pibrick.net/"
-          },
-          {
             "label": "Keyboard Layout",
             "url": "https://vial.rocks/"
           }
