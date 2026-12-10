@@ -201,13 +201,6 @@
             "external": true
           },
           {
-            "label": "Serial Shell",
-            "description": "Browser-based serial console",
-            "url": "https://serial.pibrick.net/",
-            "icon": "terminal",
-            "external": true
-          },
-          {
             "label": "Open-source project",
             "description": "Hardware and software repositories",
             "url": "https://github.com/amarullz/pibrick",

@@ -1,5 +1,22 @@
 [
   {
+    "slug": "introducing-pibrick-web-rpiboot",
+    "title": "Introducing piBrick Web RPIBoot",
+    "date": "2026-12-10",
+    "category": "article",
+    "tags": [
+      "tools",
+      "release"
+    ],
+    "related": [],
+    "excerpt": "Introducing piBrick Web RPIBoot, a browser-based tool that lets you put your Raspberry Pi CM5 into USB mass-storage mode without installing the `rpiboot` utility. Connect your CM5, follow the guided steps, and access its eMMC directly from your computer using WebUSB.",
+    "seoTitle": "",
+    "seoDescription": "",
+    "socialImage": "",
+    "published": true,
+    "allowComments": true
+  },
+  {
     "slug": "pibrick-cm5-suspend-to-ram",
     "title": "Suspend-to-RAM Comes to piBrick — Your Handheld Can Finally Sleep",
     "date": "2026-12-08",

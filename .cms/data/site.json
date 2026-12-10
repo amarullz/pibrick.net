@@ -27,6 +27,20 @@
         "description": "News, releases and project updates",
         "icon": "article",
         "external": false
+      },
+      {
+        "label": "piBrick Serial Shell",
+        "url": "https://serial.pibrick.net/",
+        "description": "Web-based serial console for piBrick debugging",
+        "icon": "terminal",
+        "external": true
+      },
+      {
+        "label": "piBrick Web RPIBoot",
+        "url": "https://rpiboot.pibrick.net/",
+        "description": "Run the Raspberry Pi USB boot process directly from your browser",
+        "icon": "cable",
+        "external": true
       }
     ],
     "footer": {
@@ -84,13 +98,15 @@
   "homeVideos": [
     {
       "title": "Clear Casing Demo",
+      "url": "https://www.youtube.com/watch?v=TcVaFZuxn5k",
       "description": "A closer look at the piBrick PocketCM5 transparent casing.",
-      "url": "https://www.youtube.com/watch?v=TcVaFZuxn5k"
+      "thumbnail": "https://img.youtube.com/vi/TcVaFZuxn5k/maxresdefault.jpg"
     },
     {
       "title": "Live Assembly",
+      "url": "https://www.youtube.com/watch?v=-haFFYMq1-w",
       "description": "Watch the piBrick PocketCM5 assembly process.",
-      "url": "https://www.youtube.com/watch?v=-haFFYMq1-w"
+      "thumbnail": "https://img.youtube.com/vi/-haFFYMq1-w/maxresdefault.jpg"
     }
   ],
   "quickQuestions": [
@@ -146,6 +162,13 @@
       "icon": "terminal"
     },
     {
+      "group": "Tools",
+      "title": "piBrick Web RPIBoot",
+      "description": "Run the Raspberry Pi USB boot process directly from your browser. No rpiboot installation required.",
+      "url": "https://rpiboot.pibrick.net/",
+      "icon": "cable"
+    },
+    {
       "group": "Repository",
       "title": "piBrick Repository",
       "description": "Main project source and documentation.",
@@ -171,6 +194,13 @@
       "title": "Serial Shell Source",
       "description": "Source code for the web serial shell.",
       "url": "https://github.com/amarullz/piBrick-Serial-Shell",
+      "icon": "github"
+    },
+    {
+      "group": "Repository",
+      "title": "Web RPIBoot Source",
+      "description": "Repository · Source code for web-based rpiboot",
+      "url": "https://github.com/amarullz/pibrick-web-rpiboot",
       "icon": "github"
     },
     {

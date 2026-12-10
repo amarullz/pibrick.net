@@ -147,6 +147,20 @@
         "description": "News, releases and project updates",
         "icon": "article",
         "external": false
+      },
+      {
+        "label": "piBrick Serial Shell",
+        "url": "https://serial.pibrick.net/",
+        "description": "Web-based serial console for piBrick debugging",
+        "icon": "terminal",
+        "external": true
+      },
+      {
+        "label": "piBrick Web RPIBoot",
+        "url": "https://rpiboot.pibrick.net/",
+        "description": "Run the Raspberry Pi USB boot process directly from your browser",
+        "icon": "cable",
+        "external": true
       }
     ],
     "footer": {
@@ -197,13 +211,15 @@
   "homeVideos": [
     {
       "title": "Clear Casing Demo",
+      "url": "https://www.youtube.com/watch?v=TcVaFZuxn5k",
       "description": "A closer look at the piBrick PocketCM5 transparent casing.",
-      "url": "https://www.youtube.com/watch?v=TcVaFZuxn5k"
+      "thumbnail": "https://img.youtube.com/vi/TcVaFZuxn5k/maxresdefault.jpg"
     },
     {
       "title": "Live Assembly",
+      "url": "https://www.youtube.com/watch?v=-haFFYMq1-w",
       "description": "Watch the piBrick PocketCM5 assembly process.",
-      "url": "https://www.youtube.com/watch?v=-haFFYMq1-w"
+      "thumbnail": "https://img.youtube.com/vi/-haFFYMq1-w/maxresdefault.jpg"
     }
   ],
   "testimonials": [
@@ -235,6 +251,20 @@
       "url": "/post/",
       "external": false,
       "icon": "article"
+    },
+    {
+      "label": "piBrick Serial Shell",
+      "description": "Web-based serial console for piBrick debugging",
+      "url": "https://serial.pibrick.net/",
+      "external": true,
+      "icon": "terminal"
+    },
+    {
+      "label": "piBrick Web RPIBoot",
+      "description": "Run the Raspberry Pi USB boot process directly from your browser",
+      "url": "https://rpiboot.pibrick.net/",
+      "external": true,
+      "icon": "cable"
     }
   ],
   "footer": {

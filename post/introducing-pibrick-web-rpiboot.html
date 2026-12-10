@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head><base href="/">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080808" />
+    <title>Introducing piBrick Web RPIBoot — piBrick</title>
+    <meta name="description" content="Introducing piBrick Web RPIBoot, a browser-based tool that lets you put your Raspberry Pi CM5 into USB mass-storage mode without installing the `rpiboot` utility. Connect your CM5, follow the guided steps, and access its eMMC directly from your computer using WebUSB.">
+    <link rel="canonical" href="https://pibrick.net/post/introducing-pibrick-web-rpiboot.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="piBrick">
+    <meta property="og:title" content="Introducing piBrick Web RPIBoot — piBrick">
+    <meta property="og:description" content="Introducing piBrick Web RPIBoot, a browser-based tool that lets you put your Raspberry Pi CM5 into USB mass-storage mode without installing the `rpiboot` utility. Connect your CM5, follow the guided steps, and access its eMMC directly from your computer using WebUSB.">
+    <meta property="og:url" content="https://pibrick.net/post/introducing-pibrick-web-rpiboot.html">
+    <meta property="og:image" content="https://pibrick.net/assets/img/post/introducing-pibrick-web-rpiboot.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Introducing piBrick Web RPIBoot">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Introducing piBrick Web RPIBoot — piBrick">
+    <meta name="twitter:description" content="Introducing piBrick Web RPIBoot, a browser-based tool that lets you put your Raspberry Pi CM5 into USB mass-storage mode without installing the `rpiboot` utility. Connect your CM5, follow the guided steps, and access its eMMC directly from your computer using WebUSB.">
+    <meta name="twitter:image" content="https://pibrick.net/assets/img/post/introducing-pibrick-web-rpiboot.jpg">
+    <link rel="alternate" type="application/rss+xml" title="piBrick Posts" href="/feed.xml">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Introducing piBrick Web RPIBoot","description":"Introducing piBrick Web RPIBoot, a browser-based tool that lets you put your Raspberry Pi CM5 into USB mass-storage mode without installing the `rpiboot` utility. Connect your CM5, follow the guided steps, and access its eMMC directly from your computer using WebUSB.","datePublished":"2026-12-10","dateModified":"2026-12-10","mainEntityOfPage":"https://pibrick.net/post/introducing-pibrick-web-rpiboot.html","url":"https://pibrick.net/post/introducing-pibrick-web-rpiboot.html","image":"https://pibrick.net/assets/img/post/introducing-pibrick-web-rpiboot.jpg","author":{"@type":"Person","name":"Ahmad Amarullah"},"publisher":{"@type":"Organization","name":"piBrick","url":"https://pibrick.net/"},"articleSection":"article","keywords":"tools, release"}</script>
+    <link rel="icon" href="/www/img/pibrick-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,500,0,0"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/www/web.css" />
+  </head>
+  <body data-page="article">
+    <header class="site-header" id="top"><div class="container nav-wrap"><a class="brand" href="/" aria-label="piBrick home"><img data-logo-dark="/www/img/pibrick-logo.svg" data-logo-light="/www/img/pibrick-logo-light.svg" src="/www/img/pibrick-logo.svg" alt="piBrick"></a><nav class="desktop-nav" id="primaryNav" aria-label="Main navigation"><div class="nav-dropdown"><button class="nav-drop-trigger" type="button" aria-expanded="false">Products <span class="material-symbols-rounded">expand_more</span></button><div class="nav-dropdown-menu"><a href="/model/pocketcm5/"><span class="material-symbols-rounded">devices</span><span><b>piBrick PocketCM5</b><small>A compact Raspberry Pi CM5 handheld with AMOLED display, physical QWERTY keyboard, NVMe storage and a maker-friendly expansion design.</small></span></a><a href="/model/slide/"><span class="material-symbols-rounded">devices</span><span><b>piBrick Slide</b><small>A sliding-form-factor piBrick handheld built around the PocketCM5 MainBoard, featuring a 5.48-inch AMOLED display. Currently in early access.</small></span></a><a href="/model/"><span class="material-symbols-rounded">view_module</span><span><b>All models</b><small>Explore the piBrick family</small></span></a></div></div><div class="nav-dropdown" data-explore-dropdown><button class="nav-drop-trigger" type="button" aria-expanded="false">Explore <span class="material-symbols-rounded">expand_more</span></button><div class="nav-dropdown-menu" id="exploreMenuItems"></div></div><div class="nav-dropdown"><button class="nav-drop-trigger" type="button" aria-expanded="false">Support <span class="material-symbols-rounded">expand_more</span></button><div class="nav-dropdown-menu"><a href="/download/"><span class="material-symbols-rounded">download</span><span><b>Downloads</b><small>Firmware, documentation and software</small></span></a><a href="https://wiki.pibrick.net" target="_blank" rel="noopener noreferrer"><span class="material-symbols-rounded">menu_book</span><span><b>Documentation &amp; Wiki</b><small>Guides, setup and troubleshooting</small></span></a><a href="https://github.com/amarullz/pibrick" target="_blank" rel="noopener noreferrer"><span class="material-symbols-rounded">code</span><span><b>Open-source project</b><small>Hardware and software repositories</small></span></a></div></div><a class="nav-link nav-buy" href="/#buy"><span class="material-symbols-rounded">shopping_bag</span> Buy</a></nav><div class="nav-actions"><a class="nav-icon nav-cta-wiki" href="https://wiki.pibrick.net" target="_blank" rel="noopener noreferrer" aria-label="piBrick Wiki"><span class="material-symbols-rounded">menu_book</span></a><a class="nav-icon nav-cta-discord" href="https://discord.gg/e9qUdJ4aVr" target="_blank" rel="noopener noreferrer" aria-label="Discord community"><span class="brand-svg-icon brand-svg-discord" aria-hidden="true"></span></a><button class="nav-icon theme-toggle" type="button" id="themeToggle" aria-label="Switch theme"><span class="material-symbols-rounded">light_mode</span></button><button class="nav-icon mobile-menu-toggle" type="button" id="mobileMenuToggle" aria-controls="primaryNav" aria-expanded="false" aria-label="Open navigation"><span class="material-symbols-rounded">menu</span></button></div></div></header>
+    <main>
+      <section class="article-wrap section-pad">
+        <div class="container narrow">
+          <a class="back-link" href="/post/"
+            ><span class="material-symbols-rounded">arrow_back</span> All
+            Posts</a
+          >
+          <div id="articleHeader"><div class="article-head"><div class="date">article · Dec 10, 2026</div><h1>Introducing piBrick Web RPIBoot</h1><p>Introducing piBrick Web RPIBoot, a browser-based tool that lets you put your Raspberry Pi CM5 into USB mass-storage mode without installing the `rpiboot` utility. Connect your CM5, follow the guided steps, and access its eMMC directly from your computer using WebUSB.</p><img class="article-cover" src="/assets/img/post/introducing-pibrick-web-rpiboot.jpg" alt="Introducing piBrick Web RPIBoot"></div></div>
+          <article id="articleContent" class="markdown"><h1>Introducing piBrick Web RPIBoot: Boot Your CM5 eMMC Directly from a Web Browser</h1>
+<p>We&#39;re introducing <strong>piBrick Web RPIBoot</strong>, a new browser-based tool that makes it easier to prepare a Raspberry Pi Compute Module 5 (CM5) for eMMC access.</p>
+<p>Traditionally, putting a CM5 into USB mass-storage mode requires running the <code>rpiboot</code> utility on a host computer. With piBrick Web RPIBoot, you can perform this boot process directly from a supported web browser—without installing the host-side utility.</p>
+<h2>RPIBoot, Right in Your Browser</h2>
+<p>piBrick Web RPIBoot uses WebUSB to communicate with the CM5 bootloader and transfer the required boot files. The guided interface walks you through the process, from entering USB boot mode to connecting the second-stage bootloader.</p>
+<p>Once the process completes, the CM5 eMMC should appear as a USB mass-storage drive on your computer.</p>
+<p>You can then use your preferred imaging application, such as <strong>Raspberry Pi Imager</strong> or <strong>balenaEtcher</strong>, to install an operating system.</p>
+<p><img src="../assets/img/media/tools/rpiboot-screenshot.jpeg" alt="Web RPIBoot" loading="lazy"></p>
+<h2>Designed for piBrick and CM5 Developers</h2>
+<p>The tool includes dedicated boot-mode instructions for:</p>
+<ul><li><strong>piBrick</strong> – Follow the onboard button sequence to enter USB boot mode.</li><li><strong>Raspberry Pi CM5 IO Board</strong> – Follow the nRPIBOOT jumper or switch procedure for your board revision.</li></ul>
+<p>The same browser-based workflow can be useful for developers and makers working with CM5-based hardware.</p>
+<h2>Getting Started</h2>
+<ol><li>Open <a href="https://rpiboot.pibrick.net/" target="_blank" rel="noopener noreferrer">piBrick Web RPIBoot</a> using a recent Chromium-based browser such as Google Chrome or Microsoft Edge.</li><li>Connect your CM5 to the computer using a USB data cable.</li><li>Follow the on-screen instructions to enter USB boot mode.</li><li>Select the Raspberry Pi USB device when the browser requests permission.</li><li>Follow the second-stage connection prompt.</li><li>Once the session finishes, check that the eMMC appears as a USB drive.</li><li>Use Raspberry Pi Imager or balenaEtcher to flash your operating system.</li></ol>
+<p><strong>Note:</strong> Web RPIBoot handles the USB bootloader process. It does not flash the eMMC itself. The browser must support WebUSB, and the website must be accessed over HTTPS.</p>
+<h2>Open Source</h2>
+<p>piBrick Web RPIBoot is available as an open-source project. You can explore the source code, report issues, and contribute through GitHub.</p>
+<ul><li><strong>Launch:</strong> <a href="https://rpiboot.pibrick.net/" target="_blank" rel="noopener noreferrer">rpiboot.pibrick.net</a></li><li><strong>Source code:</strong> <a href="https://github.com/amarullz/pibrick-web-rpiboot" target="_blank" rel="noopener noreferrer">github.com/amarullz/pibrick-web-rpiboot</a></li><li><strong>piBrick website:</strong> <a href="https://pibrick.net" target="_blank" rel="noopener noreferrer">pibrick.net</a></li></ul>
+<p>We hope this tool makes CM5 setup and eMMC access a little easier for the piBrick community and the wider Raspberry Pi maker community.</p></article>
+          <div class="post-taxonomy"><a class="post-category-link" href="/post/category/article/">article</a><a class="post-taxonomy-link" href="/post/tag/tools/">#tools</a><a class="post-taxonomy-link" href="/post/tag/release/">#release</a></div><div id="postComments"><section class="post-comments section-pad" aria-label="Post comments"><div class="container narrow"><div class="kicker">COMMUNITY DISCUSSION</div><h2>Comments.</h2><div id="disqus_thread"></div><noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript></div></section><script>/* Disqus Universal Embed Code — values are supplied by the CMS. */var disqus_config=function(){this.page.url="https://pibrick.net/post/introducing-pibrick-web-rpiboot.html";this.page.identifier="pibrick-post-introducing-pibrick-web-rpiboot";};(function(){var host=window.location.hostname;if(host==='localhost'||host==='127.0.0.1'||host==='::1'){window.disqus_developer=1;}var d=document,s=d.createElement('script');s.src='https://pibrick.disqus.com/embed.js';s.setAttribute('data-timestamp',+new Date());(d.head||d.body).appendChild(s);})();</script></div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div id="footerDataMount"></div></footer>
+    
+    <script src="/www/web.js" defer></script>
+  </body>
+</html>
