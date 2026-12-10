@@ -8,7 +8,9 @@
       "tools",
       "release"
     ],
-    "related": [],
+    "related": [
+      "pibrick-serial-shell"
+    ],
     "excerpt": "Introducing piBrick Web RPIBoot, a browser-based tool that lets you put your Raspberry Pi CM5 into USB mass-storage mode without installing the `rpiboot` utility. Connect your CM5, follow the guided steps, and access its eMMC directly from your computer using WebUSB.",
     "seoTitle": "",
     "seoDescription": "",
@@ -72,8 +74,20 @@
     "title": "piBrick Serial Shell",
     "date": "2026-10-29",
     "category": "article",
+    "tags": [
+      "tools",
+      "release"
+    ],
+    "related": [
+      "introducing-pibrick-web-rpiboot"
+    ],
     "excerpt": "A web-based serial console for accessing piBrick through its built-in USB serial path.",
-    "published": true
+    "seoTitle": "",
+    "seoDescription": "",
+    "socialImage": "",
+    "published": true,
+    "allowComments": true,
+    "modified": "2026-12-10"
   },
   {
     "slug": "welcome-to-pibrick",
