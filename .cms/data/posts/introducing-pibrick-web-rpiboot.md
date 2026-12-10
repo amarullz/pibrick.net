@@ -35,6 +35,8 @@ The same browser-based workflow can be useful for developers and makers working 
 
 **Note:** Web RPIBoot handles the USB bootloader process. It does not flash the eMMC itself. The browser must support WebUSB, and the website must be accessed over HTTPS.
 
+<iframe class="youtube-embed" src="https://www.youtube-nocookie.com/embed/18BO6rDUFtQ" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 ## Open Source
 
 piBrick Web RPIBoot is available as an open-source project. You can explore the source code, report issues, and contribute through GitHub.

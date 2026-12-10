@@ -1,7 +1,7 @@
 {
   "generatorVersion": "0.10.0",
-  "generatedAt": "2026-12-10T00:42:12.659Z",
-  "sourceHash": "cf7d918c",
+  "generatedAt": "2026-12-10T01:45:43.671Z",
+  "sourceHash": "e220077b",
   "files": [
     "article.html",
     "articles.html",
@@ -52,7 +52,7 @@
     "post/tag/slide/index.html": "0bc4a39a",
     "post/tag/tools/index.html": "4e66c70a",
     "post/tag/update/index.html": "97a80787",
-    "post/introducing-pibrick-web-rpiboot.html": "3f2015df",
+    "post/introducing-pibrick-web-rpiboot.html": "b2a0b98c",
     "post/pibrick-cm5-suspend-to-ram.html": "d26a59d8",
     "post/introducing-pibrick-slide-early-access.html": "fd36077b",
     "post/why-pibrick-isnt-crowdfunding.html": "4feaaa8b",
@@ -66,6 +66,6 @@
     "model.html": "5397bb76",
     "sitemap.xml": "3efb388a",
     "robots.txt": "d2d7e58a",
-    "feed.xml": "9e12c364"
+    "feed.xml": "b1530e6e"
   }
 }
