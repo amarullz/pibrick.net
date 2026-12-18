@@ -1,6 +1,6 @@
 {
   "generatorVersion": "0.10.0",
-  "generatedAt": "2026-12-18T00:44:09.320Z",
+  "generatedAt": "2026-12-18T00:49:04.871Z",
   "sourceHash": "61349543",
   "files": [
     "article.html",
@@ -41,7 +41,7 @@
   ],
   "hashes": {
     "data.json": "5832d60d",
-    "index.html": "ed5b1ad1",
+    "index.html": "1e5a978a",
     "model/index.html": "e565199b",
     "model/pocketcm5/index.html": "a600e0b7",
     "model/slide/index.html": "e0556386",
@@ -74,6 +74,6 @@
     "model.html": "5397bb76",
     "sitemap.xml": "b6748746",
     "robots.txt": "d2d7e58a",
-    "feed.xml": "49ceeda6"
+    "feed.xml": "ce0dc9dc"
   }
 }

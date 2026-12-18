@@ -155,6 +155,13 @@
       "icon": "menu_book"
     },
     {
+      "group": "Operating System",
+      "title": "piBrick-OS",
+      "description": "A custom Linux operating system for piBrick handheld computers, based on Raspberry Pi OS",
+      "url": "https://github.com/amarullz/pibrick-os",
+      "icon": "developer_board"
+    },
+    {
       "group": "Tools",
       "title": "piBrick Serial Shell",
       "description": "Web-based serial console for piBrick debugging.",
