@@ -149,8 +149,28 @@
     const testimonials=$('#testimonialsGrid');
     if(testimonials)testimonials.innerHTML=shuffled(data.testimonials||[]).slice(0,4).map(item=>`<div class="testimonial"><blockquote>“${escapeHTML(item.quote)}”</blockquote><div class="name">${escapeHTML(item.name)}</div><div class="meta">${escapeHTML(item.meta)}</div></div>`).join('');
   }
+  // Initialize Google Analytics 4 from the public site configuration.
+  // The Measurement ID is read from /data.json, so HTML pages do not need rebuilding.
+  function initGoogleAnalytics(data) {
+    const measurementId = String(data?.site?.advanced?.googleAnalyticsId || '').trim();
+    if (!/^G-[A-Z0-9]+$/i.test(measurementId)) return;
+    if (window.__pibrickGoogleAnalyticsId) return;
+    window.__pibrickGoogleAnalyticsId = measurementId;
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', measurementId);
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+    script.onerror = () => console.warn('Could not load Google Analytics. Check network access or content blockers.');
+    document.head.appendChild(script);
+  }
+
   async function loadPublicData(){
-    try{const response=await fetch('/data.json',{cache:'no-cache'});if(!response.ok)throw new Error(`HTTP ${response.status}`);const data=await response.json();renderExploreMenu(data);renderFooter(data);renderHomepageData(data);}
+    try{const response=await fetch('/data.json',{cache:'no-cache'});if(!response.ok)throw new Error(`HTTP ${response.status}`);const data=await response.json();initGoogleAnalytics(data);renderExploreMenu(data);renderFooter(data);renderHomepageData(data);}
     catch(error){console.warn('Could not load piBrick site data:',error);}
   }
 
