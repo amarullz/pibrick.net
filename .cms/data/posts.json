@@ -1,5 +1,28 @@
 [
   {
+    "slug": "pibrick-os-first-public-beta-release",
+    "title": "piBrick OS: First Public Beta Release",
+    "date": "2026-12-18",
+    "category": "release",
+    "tags": [
+      "os",
+      "release",
+      "linux"
+    ],
+    "related": [
+      "introducing-pibrick-web-rpiboot",
+      "pibrick-cm5-suspend-to-ram",
+      "introducing-pibrick-slide-early-access",
+      "pibrick-serial-shell"
+    ],
+    "excerpt": "Introducing piBrick OS 0.1.0-BETA, a dedicated Linux operating system based on Raspberry Pi OS Trixie, featuring piBrick-specific hardware integration and Minimal and GNOME desktop editions.",
+    "seoTitle": "",
+    "seoDescription": "",
+    "socialImage": "",
+    "published": true,
+    "allowComments": true
+  },
+  {
     "slug": "introducing-pibrick-web-rpiboot",
     "title": "Introducing piBrick Web RPIBoot",
     "date": "2026-12-10",

@@ -34,5 +34,41 @@
     "status": "published",
     "modified": "2026-12-09",
     "created": "2026-12-09"
+  },
+  {
+    "slug": "pibrick-os-0-1-0-beta-gnome",
+    "title": "piBrick OS 0.1.0-BETA GNOME",
+    "description": "The first public beta release of piBrick OS with a slim but fully usable GNOME desktop environment.\nSHA-256: 98868329ac6c51e54df61ccb36ddb75be44a7916d244651e8e115e9d6634737c",
+    "category": "operating-system",
+    "models": [
+      "pocketcm5",
+      "slide"
+    ],
+    "sourceType": "url",
+    "filePath": "",
+    "filename": "pibrick-os-0.1.0-BETA-gnome.img.xz",
+    "size": 2050846883,
+    "url": "https://github.com/amarullz/pibrick-os/releases/download/0.1.0-BETA/pibrick-os-0.1.0-BETA-gnome-20261218-1.img.xz",
+    "status": "published",
+    "modified": "2026-12-18",
+    "created": "2026-12-18"
+  },
+  {
+    "slug": "pibrick-os-0-1-0-beta-minimal",
+    "title": "piBrick OS 0.1.0-BETA MINIMAL",
+    "description": "The first public beta release of piBrick OS with a lightweight command-line system for users who prefer a minimal environment, server-style operation, or want to build their own desktop setup.",
+    "category": "operating-system",
+    "models": [
+      "pocketcm5",
+      "slide"
+    ],
+    "sourceType": "url",
+    "filePath": "",
+    "filename": "pibrick-os-0.1.0-BETA-minimal.img.xz",
+    "size": 913309696,
+    "url": "https://github.com/amarullz/pibrick-os/releases/download/0.1.0-BETA/pibrick-os-0.1.0-BETA-minimal-20261218-1.img.xz",
+    "status": "published",
+    "modified": "2026-12-18",
+    "created": "2026-12-18"
   }
 ]
