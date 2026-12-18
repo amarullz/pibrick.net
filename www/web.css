@@ -1874,3 +1874,10 @@ html{scroll-behavior:smooth}
 .related-posts{padding:46px 0 10px}
 .related-posts h2{font-size:clamp(25px,4vw,36px);margin:8px 0 22px}
 .article-card-tags .post-taxonomy-link{font-size:10px;padding:4px 8px}
+
+html,
+body {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: clip !important;
+}
