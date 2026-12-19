@@ -288,7 +288,23 @@
     update();
   }
 
-  function init() { initNavigation(); initContentInteractions(); initModelSectionNav(); loadPublicData(); }
+  function initTawkChat() {
+    if (window.__pibrickTawkLoaded) return;
+    window.__pibrickTawkLoaded = true;
+
+    window.Tawk_API = window.Tawk_API || {};
+    window.Tawk_LoadStart = new Date();
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://embed.tawk.to/6b25c7f8e6fb5b43c4b2c472/1ka5pa8pd';
+    script.charset = 'UTF-8';
+    script.setAttribute('crossorigin', '*');
+
+    document.head.appendChild(script);
+  }
+
+  function init() { initNavigation(); initContentInteractions(); initModelSectionNav(); loadPublicData(); initTawkChat(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
 })();
